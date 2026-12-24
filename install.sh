@@ -35,9 +35,13 @@ if ! command -v brew &>/dev/null; then
   done
 fi
 
-if command -v brew &>/dev/null; then
+if command -v brew &>/dev/null && [[ ! -w "$(brew --prefix)" ]]; then
+  echo "Homebrew belongs to another user: skipping packages."
+  echo "  As that user, run: brew bundle --file=$DOTFILES/Brewfile"
+elif command -v brew &>/dev/null; then
   echo "Installing packages..."
-  brew bundle --file="$DOTFILES/Brewfile"
+  brew bundle --file="$DOTFILES/Brewfile" ||
+    echo "Warning: some packages failed to install (see above). Continuing."
 else
   echo "Homebrew not found: skipping packages."
   echo "  Install it from https://brew.sh and rerun, or install the tools in"
