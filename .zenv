@@ -1,11 +1,22 @@
-# Homebrew
-eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+# Homebrew (Apple Silicon, Intel Mac, Linux)
+for brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+  if [[ -x $brew ]]; then
+    eval "$($brew shellenv)"
+    break
+  fi
+done
+unset brew
 
 # Rust
 export PATH="$HOME/.cargo/bin:$PATH"
 
 # Local binaries
 export PATH="$HOME/.local/bin:$PATH"
+
+# Editor
+if command -v nvim >/dev/null; then
+  export EDITOR=nvim VISUAL=nvim
+fi
 
 # Local overrides (not tracked in git)
 [ -f ~/.zenv.local ] && source ~/.zenv.local

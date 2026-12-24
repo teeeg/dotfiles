@@ -1,4 +1,15 @@
 # Aliases
 
+# Color (BSD ls on macOS, GNU ls on Linux)
+if ls --color=auto -d . >/dev/null 2>&1; then
+  alias ls='ls --color=auto'
+else
+  alias ls='ls -G'
+fi
+alias ll='ls -lAh'
+alias grep='grep --color=auto'
+
+command -v nvim >/dev/null && alias vim=nvim
+
 # Local overrides (not tracked in git)
 [ -f ~/.zaliases.local ] && source ~/.zaliases.local

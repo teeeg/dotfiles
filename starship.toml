@@ -1,4 +1,5 @@
 format = """
+$hostname\
 $directory\
 $git_branch\
 $git_status\
@@ -7,6 +8,10 @@ $rust\
 $aws\
 $line_break\
 $character"""
+
+[hostname]
+format = "[$hostname]($style) "
+style = "bold yellow"
 
 [directory]
 truncation_length = 3
@@ -19,7 +24,7 @@ format = '([$all_status$ahead_behind]($style) )'
 
 [aws]
 format = '[$symbol($profile )(\($region\))]($style) '
-symbol = " "
+symbol = "aws "
 
 [python]
 detect_extensions = []
